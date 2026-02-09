@@ -3,31 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --color-bg-start: #F5E6D3;
+  --color-bg-mid: #E8D5C0;
+  --color-bg-end: #DCC7AD;
+  --color-primary: #8B6F47;
+  --color-secondary: #B8956A;
+  --color-text-dark: #3D2E1F;
+  --color-text-medium: #5C4A32;
+  --color-card-bg: rgba(255, 255, 255, 0.6);
+  --color-card-border: rgba(255, 255, 255, 0.5);
+  --color-card-shadow: rgba(139, 111, 71, 0.1);
+  --font-heading: var(--font-playfair), 'Playfair Display', serif;
+  --font-body: var(--font-lora), 'Lora', serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
   background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+    180deg,
+    var(--color-bg-start) 0%,
+    var(--color-bg-mid) 50%,
+    var(--color-bg-end) 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@media (max-width: 520px) {
+  body {
+    align-items: flex-start;
+  }
+}
+
+/* Responsive card padding on small screens */
+@media (max-width: 480px) {
+  main > div {
+    padding: 32px 20px !important;
   }
 }
